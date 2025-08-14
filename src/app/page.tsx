@@ -1,103 +1,137 @@
-import Image from "next/image";
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import chatbotData from '@/data/chatbot-template.json';
+
+interface ChatbotItem {
+  name: string;
+  keywords: string;
+  type_search: string;
+  template: string;
+  type: string;
+  caption: string;
+  media: string | null;
+  run: string;
+  sent: string | null;
+  send_to: string;
+  status: string;
+  presenceTime: string;
+  presenceType: string;
+  nextBot: string;
+  description: string;
+  inputname: string;
+  save_data: string;
+  get_api_data: string;
+  api_url: string;
+  api_config: string;
+  use_ai: string;
+  is_default: string;
+}
+
+interface Template {
+  id: string;
+  name: string;
+  businessName: string;
+  businessType: string;
+  description: string;
+  createdAt: string;
+  downloads: number;
+  isPublic: boolean;
+}
+
+interface ChatbotTemplate {
+  version: string;
+  chatbots: ChatbotItem[];
+  templates: Template[];
+}
+
+type ViewMode = 'home';
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const router = useRouter();
+  
+  const data: ChatbotTemplate = chatbotData;
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  // Home page view
+  const renderHomePage = () => (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center p-4">
+      <div className="max-w-6xl mx-auto text-center">
+        <div className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl p-8 md:p-16 border border-white/20">
+          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+            Ai Chatbot Template Builder
+          </h1>
+          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+            Build powerful AI chatbot templates for your business. Create custom templates tailored to your specific needs and share them with the community.
+          </p>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+             <div className="bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700 rounded-2xl p-8 text-white hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:-translate-y-2">
+               <div className="text-5xl mb-6">🚀</div>
+               <h3 className="text-3xl font-bold mb-4">Create Template</h3>
+               <p className="text-blue-100 mb-8 text-lg leading-relaxed">
+                 Build a custom AI chatbot template specifically designed for your business requirements and industry needs.
+               </p>
+               <button
+                 onClick={() => router.push('/createtemplate')}
+                 className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-all duration-200 w-full text-lg shadow-lg hover:shadow-xl"
+               >
+                 Start Building
+               </button>
+             </div>
+             
+             <div className="bg-gradient-to-br from-purple-500 via-purple-600 to-purple-700 rounded-2xl p-8 text-white hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:-translate-y-2">
+               <div className="text-5xl mb-6">🗂️</div>
+               <h3 className="text-3xl font-bold mb-4">Browse Templates</h3>
+               <p className="text-purple-100 mb-8 text-lg leading-relaxed">
+                 Discover and download chatbot templates shared by the community. Find inspiration for your next project.
+               </p>
+               <button
+                 onClick={() => router.push('/templateshare')}
+                 className="bg-white text-purple-600 px-8 py-4 rounded-xl font-bold hover:bg-purple-50 transition-all duration-200 w-full text-lg shadow-lg hover:shadow-xl"
+               >
+                 Explore Now
+               </button>
+             </div>
+             
+             <div className="bg-gradient-to-br from-emerald-500 via-emerald-600 to-emerald-700 rounded-2xl p-8 text-white hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:-translate-y-2">
+               <div className="text-5xl mb-6">🤖</div>
+               <h3 className="text-3xl font-bold mb-4">AI Powered</h3>
+               <p className="text-emerald-100 mb-8 text-lg leading-relaxed">
+                 Leverage advanced AI capabilities to create intelligent chatbots that understand and respond naturally.
+               </p>
+               <button
+                 onClick={() => router.push('/createtemplate')}
+                 className="bg-white text-emerald-600 px-8 py-4 rounded-xl font-bold hover:bg-emerald-50 transition-all duration-200 w-full text-lg shadow-lg hover:shadow-xl"
+               >
+                 Get Started
+               </button>
+             </div>
+             
+
+           </div>
+          
+          <div className="mt-16 pt-8 border-t border-gray-200">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <p className="text-gray-500 text-sm">
+                Template Version: {data.version} | Powered by Next.js & Tailwind CSS
+              </p>
+              <div className="flex items-center gap-2 text-gray-400">
+                <span className="text-2xl">⚡</span>
+                <span className="text-sm font-medium">Fast • Secure • Scalable</span>
+              </div>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
     </div>
   );
+
+
+
+
+
+
+
+   return renderHomePage();
 }
